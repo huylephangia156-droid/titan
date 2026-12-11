@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titanium (Ti) — Nguyên tố số 22</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b33;
+      --surface-2: #1a2544;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061024;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 68px 0 48px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061024;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .element-card {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .el-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .el-symbol {
+      font-size: 4rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0 4px;
+      background: linear-gradient(135deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .el-name {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .el-sub {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .el-meta {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .el-meta span {
+      color: #94a3b8;
+      display: block;
+      font-size: 0.78rem;
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+
+    .model-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .atom-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12), rgba(11, 16, 32, 0.75));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .atom-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    .orbit-ring {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.35);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 4;
+    }
+
+    .shell-list {
+      list-style: none;
+      margin: 14px 0 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .shell-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.93rem;
+    }
+
+    .shell-item strong {
+      color: var(--accent);
+    }
+
+    .model-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .model-note {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #061024;
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 24px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .model-box {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">22 · Ti</span>
+        <span>Khám phá Titanium</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#model">Mô hình</a>
+        <a href="#properties">Tính chất</a>
+        <a href="#applications">Ứng dụng</a>
+        <a href="#facts">Dữ liệu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">Kim loại chuyển tiếp · Nhóm 4</span>
+        <h1>Titanium: Tỷ lệ bền trên khối lượng vượt trội</h1>
+        <p>
+          Titanium là kim loại màu trắng bạc bóng sáng, được William Gregor phát hiện năm 1791 và
+          được Martin Heinrich Klaproth đặt tên theo các vị thần Titan trong thần thoại Hy Lạp.
+          Nó nổi tiếng nhờ độ bền cao, khối lượng nhẹ và khả năng chống ăn mòn xuất sắc.
+        </p>
+        <a href="#model" class="btn">Xem mô hình nguyên tử</a>
+      </div>
+
+      <aside class="element-card" aria-label="Ô nguyên tố Titanium">
+        <div class="el-top">
+          <span>22</span>
+          <span>47.867</span>
+        </div>
+        <div class="el-symbol">Ti</div>
+        <div class="el-name">Titanium</div>
+        <div class="el-sub">Titan · [Ar] 3d² 4s²</div>
+        <div class="el-meta">
+          <div><span>Khối lượng riêng</span>~4.51 g/cm³</div>
+          <div><span>Nhiệt độ nóng chảy</span>1.668 °C</div>
+          <div><span>Chu kỳ / Nhóm</span>Chu kỳ 4 · Nhóm 4</div>
+          <div><span>Trạng thái</span>Rắn (20 °C)</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="model">
+      <h2>Mô hình nguyên tử Titanium (Ti)</h2>
+      <p class="section-desc">
+        Mô hình trực quan 4 lớp electron (2 - 8 - 10 - 2) xoay quanh hạt nhân gồm 22 proton và đồng vị bền phổ biến nhất ⁴⁸Ti (26 neutron).
+      </p>
+
+      <div class="model-box">
+        <div class="atom-stage" id="atomStage">
+          <svg class="atom-svg" viewBox="0 0 400 400" role="img" aria-label="Mô hình nguyên tử Titanium với 4 lớp electron">
+            <circle class="orbit-ring" cx="200" cy="200" r="56" />
+            <circle class="orbit-ring" cx="200" cy="200" r="92" />
+            <circle class="orbit-ring" cx="200" cy="200" r="130" />
+            <circle class="orbit-ring" cx="200" cy="200" r="168" />
+
+            <circle cx="200" cy="200" r="28" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="200" y="196" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">22p⁺</text>
+            <text x="200" y="210" text-anchor="middle" fill="#93c5fd" font-size="10">26n⁰</text>
+
+            <g id="electronsLayer"></g>
+            <g id="labelsLayer"></g>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Phân bố 22 electron theo lớp</h3>
+          <ul class="shell-list">
+            <li class="shell-item">
+              <span>Lớp K (n = 1 · 1s²)</span>
+              <strong>2 electron</strong>
+            </li>
+            <li class="shell-item">
+              <span>Lớp L (n = 2 · 2s² 2p⁶)</span>
+              <strong>8 electron</strong>
+            </li>
+            <li class="shell-item">
+              <span>Lớp M (n = 3 · 3s² 3p⁶ 3d²)</span>
+              <strong>10 electron</strong>
+            </li>
+            <li class="shell-item">
+              <span>Lớp N (n = 4 · 4s²)</span>
+              <strong>2 electron</strong>
+            </li>
+          </ul>
+
+          <div class="model-actions">
+            <button type="button" class="btn" id="toggleMotionBtn">Tạm dừng chuyển động</button>
+            <button type="button" class="btn btn-secondary" id="toggleLabelsBtn">Ẩn/hiện ký hiệu lớp</button>
+          </div>
+          <p class="model-note">
+            * Mô hình Bohr trực quan hóa số lớp và số electron; trên thực tế electron phân bố theo các orbital lượng tử.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="properties">
+      <h2>Đặc điểm nổi bật</h2>
+      <p class="section-desc">Những tính chất lý hóa giúp titanium trở thành vật liệu chủ lực trong nhiều ngành kỹ thuật.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Bền như thép, nhẹ gần bằng 60%</h3>
+          <p>
+            Titanium có độ bền kéo cao nhưng khối lượng riêng chỉ khoảng 4,51 g/cm³ (nhẹ hơn đáng kể
+            so với thép ~7,85 g/cm³), giúp giảm trọng lượng kết cấu mà vẫn giữ độ cứng vững.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Chống ăn mòn cực tốt</h3>
+          <p>
+            Khi tiếp xúc với không khí hoặc nước, titanium nhanh chóng tạo lớp màng oxit mỏng, bền vững,
+            giúp chống ăn mòn tốt trong nước biển, clo và nhiều môi trường hóa chất.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Tương thích sinh học cao</h3>
+          <p>
+            Titanium không độc và không bị cơ thể đào thải dễ dàng, nên được sử dụng rộng rãi trong
+            khớp nhân tạo, implant nha khoa và dụng cụ y khoa cấy ghép.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="applications">
+      <h2>Ứng dụng thực tế</h2>
+      <p class="section-desc">Chọn từng lĩnh vực để xem cách titanium được ứng dụng.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="aerospace">Hàng không &amp; Hàng hải</button>
+        <button class="tab-btn" role="tab" data-tab="medical">Y tế &amp; Trang sức</button>
+        <button class="tab-btn" role="tab" data-tab="pigment">Sơn &amp; Công nghiệp</button>
+      </div>
+
+      <div class="tab-panel active" id="aerospace">
+        <h3>Khung máy bay, động cơ &amp; Tàu ngầm</h3>
+        <p>
+          Hợp kim titanium (như Ti-6Al-4V) được dùng cho cánh quạt tua-bin, vách ngăn động cơ,
+          càng hạ cánh máy bay và vỏ chịu áp lực của tàu ngầm nhờ chịu nhiệt tốt, bền và kháng nước biển.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="medical">
+        <h3>Implant y khoa &amp; Vỏ đồng hồ / kính mắt</h3>
+        <p>
+          Nhờ tính tương thích sinh học và ít gây dị ứng da, titanium được dùng làm vít cố định xương,
+          chân răng implant, gọng kính nhẹ và vỏ đồng hồ bền bỉ.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="pigment">
+        <h3>Titan dioxit (TiO₂) &amp; Hóa chất</h3>
+        <p>
+          Phần lớn sản lượng titanium trên thế giới được chuyển hóa thành titan dioxit (TiO₂) — chất tạo màu
+          trắng sáng, độ che phủ cao và chống tia UV trong sơn, nhựa, giấy và kem chống nắng.
+        </p>
+      </div>
+    </section>
+
+    <section id="facts">
+      <h2>Bảng thông tin nhanh</h2>
+      <p class="section-desc">Tổng hợp các dữ kiện cơ bản về nguyên tố Ti.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thông tin</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ký hiệu &amp; Số hiệu nguyên tử</td>
+              <td>Ti · 22</td>
+            </tr>
+            <tr>
+              <td>Người phát hiện &amp; Năm</td>
+              <td>William Gregor (1791); đặt tên bởi Martin Heinrich Klaproth (1795)</td>
+            </tr>
+            <tr>
+              <td>Nguồn gốc tên gọi</td>
+              <td>Từ các vị thần Titan trong thần thoại Hy Lạp</td>
+            </tr>
+            <tr>
+              <td>Khoáng vật chính</td>
+              <td>Ilmenit (FeTiO₃) và rutil (TiO₂)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Trang thông tin giáo dục về nguyên tố Titanium (Ti) · Tạo bằng HTML, CSS, SVG &amp; JavaScript thuần.
+    </div>
+  </footer>
+
+  <script>
+    // Chuyển tab ứng dụng
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    // Mô hình nguyên tử Titanium (2 - 8 - 10 - 2)
+    const svgNS = "http://www.w3.org/2000/svg";
+    const electronsLayer = document.getElementById("electronsLayer");
+    const labelsLayer = document.getElementById("labelsLayer");
+    const cx = 200;
+    const cy = 200;
+
+    const shells = [
+      { label: "K (2)", radius: 56, count: 2, color: "#38bdf8", speed: 1.4, dir: 1 },
+      { label: "L (😎", radius: 92, count: 8, color: "#818cf8", speed: 0.9, dir: -1 },
+      { label: "M (10)", radius: 130, count: 10, color: "#34d399", speed: 0.6, dir: 1 },
+      { label: "N (2)", radius: 168, count: 2, color: "#fbbf24", speed: 0.45, dir: -1 }
+    ];
+
+    const electronItems = [];
+    const labelNodes = [];
+
+    shells.forEach((shell) => {
+      for (let i = 0; i < shell.count; i++) {
+        const baseAngle = (i * 2 * Math.PI) / shell.count;
+        const dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("r", "5.5");
+        dot.setAttribute("fill", shell.color);
+        dot.setAttribute("stroke", "#0b1020");
+        dot.setAttribute("stroke-width", "1.2");
+        electronsLayer.appendChild(dot);
+
+        electronItems.push({
+          el: dot,
+          radius: shell.radius,
+          baseAngle,
+          speed: shell.speed,
+          dir: shell.dir
+        });
+      }
+
+      const text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", cx + 6);
+      text.setAttribute("y", (cy - shell.radius - 4).toFixed(2));
+      text.setAttribute("fill", "#cbd5e1");
+      text.setAttribute("font-size", "10");
+      text.textContent = shell.label;
+      labelsLayer.appendChild(text);
+      labelNodes.push(text);
+    });
+
+    let isPaused = false;
+    let elapsed = 0;
+    let lastTime = null;
+
+    function updateElectrons(angleOffset) {
+      electronItems.forEach((item) => {
+        const angle = item.baseAngle + angleOffset * item.speed * item.dir;
+        const x = cx + item.radius * Math.cos(angle);
+        const y = cy + item.radius * Math.sin(angle);
+        item.el.setAttribute("cx", x.toFixed(2));
+        item.el.setAttribute("cy", y.toFixed(2));
+      });
+    }
+
+    function animate(timestamp) {
+      if (lastTime === null) lastTime = timestamp;
+      const dt = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+
+      if (!isPaused) {
+        elapsed += dt;
+      }
+      updateElectrons(elapsed);
+      requestAnimationFrame(animate);
+    }
+
+    updateElectrons(0);
+    requestAnimationFrame(animate);
+
+    const toggleMotionBtn = document.getElementById("toggleMotionBtn");
+    const toggleLabelsBtn = document.getElementById("toggleLabelsBtn");
+    let labelsVisible = true;
+
+    toggleMotionBtn.addEventListener("click", () => {
+      isPaused = !isPaused;
+      toggleMotionBtn.textContent = isPaused ? "Tiếp tục chuyển động" : "Tạm dừng chuyển động";
+    });
+
+    toggleLabelsBtn.addEventListener("click", () => {
+      labelsVisible = !labelsVisible;
+      labelNodes.forEach((node) => {
+        node.style.display = labelsVisible ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
